@@ -1,0 +1,88 @@
+2	open	123	Candidate queue: upstream code observed reused in malware
+3	open	28	Discovery run log: sources already mined
+4	open	0	libgcc — the GCC compiler runtime as its own family
+5	open	0	uClibc / uClibc-ng / musl — static libc harvested from IoT cross-toolchains
+6	open	0	al-khaser — anti-VM / anti-debug check suite
+7	open	0	orion 0.19.9 and rayon-core 1.12.1 — Rust crates statically linked in Rust ransomware
+8	open	0	XMRig — miner core v6.25.0, glibc and static-musl ELF builds
+9	open	0	Mirai — bot source as shared substrate of the IoT lineage (scope decision needed)
+10	open	0	golang.org/x/crypto and ecies/go — the Prince-Ransomware encryptor's crypto dependencies
+11	open	0	MinHook — trampoline hooking core and the vendored HDE length disassembler
+12	open	0	Detours — the transaction core and the per-architecture instruction copiers
+13	open	0	COFFLoader — RunCOFF and the COFF relocation machinery (function count needs measuring first)
+14	open	0	jitasm — header-only runtime x86/x64 assembler; measure what survives -O before writing a recipe
+15	open	0	ReflectiveDLLInjection — Stephen Fewer's ReflectiveLoader; three own functions, but one of them is the function
+16	open	0	EDRSandblast — kernel-callback removal routines copied function-for-function into BlackByte
+17	open	0	r77-rootkit — ring-3 hook layer, tracked by Malpedia as its own family (scope decision needed)
+18	open	0	RandomX — vendored inside XMRig, so it would enter the corpus under XMRig's name
+19	open	0	Havoc Demon — C2 agent (scope decision needed; the build path is unverified)
+20	open	0	7-Zip SFXSetup — the 7zS.sfx stub, as a second target in the existing 7-Zip recipe
+21	open	0	c-toxcore — the Tox protocol library, embedded whole inside Crytox ransomware
+22	open	1	POCO C++ Libraries — Foundation and Net; the second most widely matched library in Malpedia after MSVC
+23	open	0	Info-ZIP zip/unzip — its own deflate, matched in all five families FOSSIL analyses
+24	open	0	TinyXML and TinyXML2 — the XML parser core, measured in two independent studies
+25	open	0	libgcrypt and libgpg-error — the GnuPG-side crypto lineage, absent from the corpus
+26	open	0	Nettle — the GnuTLS-side crypto core; its GnuTLS layer is the study's largest collision with OpenSSL
+27	open	0	UltraVNC — FOSSIL matched 86 functions in Zeus and 125 in Citadel (note: against the viewer, not the server)
+28	open	0	andrivet/ADVobfuscator — compile-time string obfuscation, named in the leaked Conti source
+29	open	0	MIRACL — the ECC library LockBit 3.0's keygen is built on (naming-only evidence; configuration variance is the risk)
+30	open	1	Tor (C implementation) — the client/circuit core, statically linked into ransomware since CTB-Locker
+31	open	1	rapid7/metasploit-payloads — Meterpreter metsrv and ext_server_stdapi; also the vendoring hub for #13 and #15
+32	open	0	OpenSSL — addition to data/OpenSSL: the 1.0.x branch, and a Linux ELF build
+33	open	0	fatedier/frp — frpc/frps, redeployed unmodified by five named groups across three campaigns
+34	open	0	jpillora/chisel — HTTP-tunnelled TCP/UDP proxy, linked into actor-built DLL wrappers in PYSA
+35	open	0	P-H-C/phc-winner-argon2 — Argon2d and the reference upstream; prerequisite for #18 and #8
+36	open	0	Arti — the Rust Tor client, embedded in an npm supply-chain worm (scope decision needed first)
+37	open	0	BishopFox/sliver — the Go implant (implant/sliver/); build-path decision needed
+38	open	0	nanopb — the embedded protobuf runtime; closes the protobuf-wire-format blind spot (naming-only evidence)
+39	open	0	netero1010/EDRSilencer — WFP-filter EDR muting; build #16 first if only one EDR-evasion family is wanted
+40	open	0	Medusa (ldpreload) — the LD_PRELOAD hook set rebuilt as OrBit; licence and scope decisions needed first
+41	open	0	DiskCryptor — dcapi.dll / dcrypt.sys / dccon.exe, recompiled from source by Mamba / HDDCryptor
+42	open	1	libpcap — the capture core, module-matched inside a traffic-monitoring implant (ModX)
+43	open	0	libiptc (iptables) — filter-table API linked into Cyclops Blink; two measurement gates first
+44	open	0	tailscale/tailcat — bundled unmodified and executed by Kothamine; blocked on a measured Go glue baseline
+45	open	0	Zydis and Zycore — the decoder vendored in data/Hidden, reattributing 101 of Hidden.sys's functions
+46	open	0	OpenSSH portable — ssh/sshd recompiled from patched source in 21 SSHDoor families and Ebury
+47	open	0	camgunz/cmp — the MessagePack serializer compiled into c-toxcore, and so into Crytox
+48	open	0	floodyberry/ed25519-donna — Tor's signature core under a renamed symbol set; force-inline measurement required
+49	open	0	tevador/equix and hashx — Tor's PoW puzzle and its x86 JIT; version-coupled to #30
+50	open	0	curve25519-donna — agl's X25519 core named behind MacSync's genkey; no Mach-O axis, and donna is partly in data/cryptopp
+51	open	0	SoftEther VPN — vpnserver/vpnbridge renamed and redeployed by five named actors; decide with #33/#34/#37/#44
+52	open	0	Tiny SHell (tsh) — the tshd/tsh pair behind six UNC3886 Junos backdoors
+53	open	0	m0nad/Diamorphine — LKM rootkit reused verbatim; needs a Linux .ko axis decision first
+54	open	0	f0rb1dd3n/Reptile — LKM rootkit used by UNC3886; licence and reproducibility block it
+55	open	0	chokepoint/azazel — LD_PRELOAD hook set shipped as libxselinux.so by Winnti for Linux; decide with #40
+56	open	0	LOKI2 — the Phrack 51 covert-channel backdoor, compiled unmodified in Moonlight Maze
+57	open	0	ntpd — the daemon Turla trojanized from source; weaker evidence than #46, sequence behind it
+58	open	0	OpenSSL — addition to data/OpenSSL: the 0.9.x branch as static ELF x86; sequence with #32
+59	open	0	LZO / miniLZO 2.10 — the LZO1X codec, vendored byte-identically in UltraVNC; sequence with #27
+60	open	0	mimikatz — the kuhl_m_* / kull_m_* tree compiled into Meterpreter's ext_server_kiwi.dll
+61	open	0	LibreSSL 3.1.0 — libcrypto/libssl/libtls linked into Meterpreter's ext_server_python.dll; sequence behind #32
+62	open	0	miniupnpc — the UPnP IGD client, in QakBot/Pinkslipbot's proxy module
+63	open	0	xmr-stak 2.10.8 — the CPU backend; an XMRig reference will not match it; decide with #8
+64	open	0	Gh0st RAT — the leaked 2008 server tree; licence and no-canonical-upstream block it
+65	open	0	PuTTY 0.77 — putty.exe recompiled from upstream source, with UNC4034 code inserted into two named functions
+66	open	0	Process Hacker 2.39 — KProcessHacker.sys and the kphlib client layer, with upstream kph.c code copied into DoppelPaymer's stager
+67	open	0	MuPDF / SumatraPDF 3.3.3 — libmupdf.dll rebuilt from modified source as BURNBOOK; vendoring depth and AGPL are maintainer decisions
+68	open	0	Jansson — the C JSON parser; the top-ranked library in Cozzi's Linux-malware census with neither data nor an issue
+69	open	0	TinyNuke — the HVNC and reverse SOCKS4 modules borrowed into AveMaria, BitRAT and Kimsuky tooling; no licence and no canonical upstream block it
+70	open	0	TightVNC — tvnserver customised by Kimsuky; weakest evidence in the queue, but it is what would settle #27's attribution
+71	open	0	Pantegana — the Go RAT recompiled from source by RedNovember; licence carries a use restriction and there is no reusable dependency to add
+72	open	0	JonDoNym/peinjector — the libpe* PE parsing/infection library compiled into Meterpreter's ext_server_peinjector.dll
+73	open	0	nodejs/llhttp 9.3.0 — the HTTP parser vendored in XMRig; closes a category gap, on structural evidence only
+74	open	0	hashicorp/yamux — the stream multiplexer under four proposed Go families; the one to build first
+75	open	0	kost/revsocks — rclient.go/tlshelp.go copied into MythicRatatoskr; build #74 (yamux) first
+76	open	0	yggdrasil-go / yggstack — the mesh node MythicRatatoskr is based on; subject repository, LGPL and the dependency tail are all decisions
+77	open	0	armon/go-socks5 (and the things-go fork) — the SOCKS5 leaf under #34, #75 and #76; naming-only evidence
+78	open	1	BLAKE2 reference — already inside data/libsodium unrecorded, and under #35 and #18/#8 as well
+79	open	0	Velocidex/WinPmem — the acquisition client in Meterpreter's ext_server_winpmem.dll; the 1.6.2-era pin must be found first
+80	open	1	AdaptixC2 — the beacon_agent C++ implant; MinGW-built, but the Makefile emits objects only
+81	open	0	miniz 3.1.0 — the zlib-subset deflate/inflate core, vendored in AdaptixC2's beacon agent
+82	open	0	EddieIvan01/iox — the crypto/forwarding core; code-level evidence, split out of #33
+83	open	0	zema1/suo5 v2.1.0 — the Go tunnel client; naming-only, and the compiled half is not what was recovered
+84	open	0	xmrig-proxy 6.26.0 — the stratum proxy, built from source on a victim; sequence behind #73 and #8
+85	open	0	Delphi RTL / VCL — the second most common toolchain in Malpedia with no coverage; proprietary-source decision needed
+86	open	0	MeshCentral MeshAgent — the meshcore/microstack agent, trojanized as Sinobi's primary C2; size and the committed prebuilt OpenSSL are the decisions
+87	open	0	Duktape 2.6.0 — the ECMAScript engine vendored in MeshAgent; the corpus's third script engine, and the cleanest build shape in the queue
+88	open	0	tcpdump 4.99.x — renamed as a credential sniffer on compromised Ivanti Connect Secure; may be the appliance's own binary, and that is the point
+89	open	0	zlib 1.0.4 / ppp common/zlib.c — addition to data/libzlib: the pre-1.2 inflate in Meterpreter's metsrv, which no committed libzlib artefact can match
